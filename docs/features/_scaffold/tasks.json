@@ -1,0 +1,50 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Create the Cargo package and bootable CLI",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "cargo build succeeds and the binary exits successfully with --help.",
+      "files_hint": ["Cargo.toml", "Cargo.lock", "src/main.rs", "src/lib.rs"]
+    },
+    {
+      "id": "S2",
+      "title": "Wire the CLI smoke test and integration test layout",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "cargo test passes, including a test that runs the built binary with --help and checks its exit status and usage output.",
+      "files_hint": ["tests/"]
+    },
+    {
+      "id": "S3",
+      "title": "Wire the embedded SQLite migration runner",
+      "layer": "scaffold",
+      "deps": ["S1", "S2"],
+      "acs": [],
+      "dod": "An integration test applies the initial migration to a temporary SQLite database and verifies that reopening is idempotent and a failed migration rolls back without advancing the recorded version.",
+      "files_hint": ["Cargo.toml", "src/", "migrations/", "tests/"]
+    },
+    {
+      "id": "S4",
+      "title": "Add macOS pull request CI",
+      "layer": "scaffold",
+      "deps": ["S2", "S3"],
+      "acs": [],
+      "dod": "The workflow runs cargo fmt --check, cargo build, cargo test, and cargo clippy --all-targets -- -D warnings on macOS without relying on home-directory files or GitHub credentials.",
+      "files_hint": [".github/workflows/"]
+    },
+    {
+      "id": "S5",
+      "title": "Document repository conventions",
+      "layer": "scaffold",
+      "deps": ["S1", "S3", "S4"],
+      "acs": [],
+      "dod": "The repository instructions agree with the architecture map on the Cargo layout, tests, macOS CI, and embedded SQLite migrations.",
+      "files_hint": ["AGENTS.md"]
+    }
+  ]
+}
