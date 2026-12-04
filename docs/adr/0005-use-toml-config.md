@@ -23,7 +23,7 @@ repo = {github_user_handle}/{github_repo}
 
 `repo` is a mandatory and only one settings required (for now).
 
-The CLI tool finds and reads the ~/.dotfiles-sync file first (in the user home dir), ./.dotfiles-sync file second (in the current dir; local config file can override settings with the same names set by the user config file), then, if no config file found but any of the required options have not been set, the program prints an error message for all required options not set and exists with an error.
+The CLI tool finds and reads the ~/.dotfiles-sync file; if no config file found but any of the required options have not been set, the program prints an error message for all required options not set and exists with an error.
 
 ## Consequences
 
