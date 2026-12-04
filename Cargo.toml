@@ -1,0 +1,12 @@
+[package]
+name = "dotfiles-sync"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+clap = { version = "4.5.55", features = ["derive"] }
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"

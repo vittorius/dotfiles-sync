@@ -1,0 +1,1 @@
+-- Establish the initial schema version. The selection feature adds its tables later.
