@@ -56,6 +56,11 @@ Outcome: needs-evidence
 
 Next, confirm when a normal backup may push after displaying the new-file list and removal warnings.
 
+### Roadmap decisions
+
+- Before managing sync selections, verify that the CLI can initialize a Git repository in the user's home directory. Report a failure if initialization cannot proceed, including when a home-directory Git repository already exists.
+- For routine backup setup, ask for a `{github_user}/{github_repo}` slug and probe `ssh://github.com/{github_user}/{github_repo}`. After a successful probe, add the remote to the home-directory Git repository and save it in the program configuration file.
+
 ## 8. Open questions
 
 - General confirmation before push | Blocking | An automatic push could publish an unintended addition or snapshot removal. Ask whether resolving secret prompts is sufficient or whether every push also requires confirmation. | Idea owner
