@@ -27,4 +27,4 @@ The CLI tool finds and reads the ~/.dotfiles-sync file first (in the user home d
 
 ## Consequences
 
-The config file must be distributed a machine where settings must be loaded from GitHub for the first time to migrate the configuration.
+The config file must be distributed a machine where settings must be loaded from GitHub for the first time to migrate the configuration. CLI must pick the repo name for syncing from the TOML config.

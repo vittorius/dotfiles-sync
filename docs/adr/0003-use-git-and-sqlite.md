@@ -18,4 +18,4 @@ Use the private GitHub repository for Git backup history. Store selected entries
 
 ## Consequences
 
-SQLite requires an explicit schema evolution strategy. Migration of local selection state to another machine needs a product decision. A settings file can be introduced when a behavior preference requires persistent configuration.
+SQLite requires an explicit schema evolution strategy. Migration of local selection state to another machine needs a product decision. A settings file can be introduced when a behavior preference requires persistent configuration. CLI must use SSH implementation dependency for syncing local Git repo to the GitHub remote. The Git repo for dotfiles should be found or created in the user home directory.
