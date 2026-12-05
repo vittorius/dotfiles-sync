@@ -1,0 +1,25 @@
+{
+  "slug": "cli-usage-no-args",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Route an empty invocation through explicit help",
+      "layer": "ports",
+      "deps": [],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "dod": "The CLI integration tests no_arguments_match_explicit_help, no_arguments_preserve_local_state, and nonempty_invocations_keep_parser_behavior pass, and the offline help comparison succeeds.",
+      "files_hint": [
+        "src/main.rs",
+        "tests/cli.rs"
+      ],
+      "file": "docs/features/cli-usage-no-args/tasks/route-empty-invocation-to-help.md",
+      "status": "todo"
+    }
+  ]
+}
