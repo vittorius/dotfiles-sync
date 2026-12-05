@@ -33,7 +33,7 @@
         "src/initialization/git.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/isolate-system-git.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",

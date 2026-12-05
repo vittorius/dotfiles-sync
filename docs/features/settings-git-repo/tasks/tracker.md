@@ -5,7 +5,7 @@ Status follows the implementation manifest. The Step column tracks SELECT, RED, 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
 | T1 | [Resolve and validate the account home](resolve-home.md) | app | Tech Lead | 3h | — | done | COMMIT |
-| T2 | [Isolate system Git invocation](isolate-system-git.md) | app | Tech Lead | 3h | — | todo | — |
+| T2 | [Isolate system Git invocation](isolate-system-git.md) | app | Tech Lead | 3h | — | done | COMMIT |
 | T3 | [Implement exclusive metadata publication](publish-metadata.md) | app | Tech Lead | 3h | — | todo | — |
 | T4 | [Classify repositories at the home root](classify-home-repository.md) | app | Tech Lead | 5h | T2 | todo | — |
 | T5 | [Prepare and clean up owned staging](prepare-owned-staging.md) | app | Tech Lead | 5h | T2 | todo | — |

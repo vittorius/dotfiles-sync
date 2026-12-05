@@ -9,8 +9,8 @@ files_hint: ["src/lib.rs", "src/initialization/git.rs"]
 owner: "Tech Lead"
 estimate: "3h"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Isolate system Git invocation
@@ -82,9 +82,9 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Build the child invocation and classify launch failures separately from Git exit failures.
-- [ ] Test hostile Git variables and configuration with temporary fixtures and a controlled executable search path.
-- [ ] Keep the adapter tests module-local. T2 also registers the test-only module in `src/lib.rs`; T6 switches it to production wiring.
+- [x] Build the child invocation and classify launch failures separately from Git exit failures.
+- [x] Test hostile Git variables and configuration with temporary fixtures and a controlled executable search path.
+- [x] Keep the adapter tests module-local. T2 also registers the test-only module in `src/lib.rs`; T6 switches it to production wiring.
 
 Files · `src/lib.rs`, `src/initialization/git.rs`.
 
@@ -100,6 +100,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Git adapter tests verify the explicit working directory, isolated Git state, missing-Git guidance, and distinct launch or command failures.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Git adapter tests verify the explicit working directory, isolated Git state, missing-Git guidance, and distinct launch or command failures.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.

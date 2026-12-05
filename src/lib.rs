@@ -5,3 +5,7 @@ pub mod database;
 #[cfg(test)]
 #[path = "initialization/home.rs"]
 mod home;
+
+#[cfg(test)]
+#[path = "initialization/git.rs"]
+mod git;
