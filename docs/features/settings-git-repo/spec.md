@@ -16,6 +16,8 @@ The Owner needs a Home repository before managing paths for backup. The current 
 
 The Owner starts Initialization explicitly from the CLI. The command targets their home directory regardless of where they invoke it, reports success when the Home repository exists as a result of the operation, and reports why Initialization failed otherwise. The idea brief identifies an existing Home repository as a failure.
 
+The command uses the home directory named by `HOME` when that variable is set and falls back to the current OS account’s home when it is unset. The selected path must be absolute and refer to an existing directory. An explicitly supplied empty, relative, or unusable value fails with a diagnostic.
+
 This feature uses size S and the quick route. It introduces one CLI operation and its application logic, with no selection-state migration.
 
 ## 2. Goals
@@ -66,13 +68,13 @@ This feature uses size S and the quick route. It introduces one CLI operation an
 
 ### AC-01 (US-01) — happy path
 
-**Given** the Owner has a writable home directory without a Home repository, with or without backup configuration  
+**Given** the Owner has a writable home directory with neither a Home repository nor conflicting repository metadata, with or without backup configuration  
 **When** the Owner makes one Initialization attempt  
 **Then** the CLI creates a Home repository, confirms its location, and exits successfully.
 
 ### AC-02 (US-02) — domain invariant
 
-**Given** a Home repository already exists, including one with no commits  
+**Given** a Home repository already exists, including an empty repository, a linked worktree rooted at home, or a bare repository rooted at home  
 **When** the Owner requests Initialization  
 **Then** the CLI reports that the repository already exists, exits with failure, and preserves its configuration and contents.
 
@@ -82,11 +84,23 @@ This feature uses size S and the quick route. It introduces one CLI operation an
 **When** they finish  
 **Then** if a valid Home repository is created, exactly one attempt reports success and every other attempt exits with failure and a diagnostic. If creation fails, every attempt exits with failure and a diagnostic.
 
+### AC-02c (US-02) — domain invariant
+
+**Given** an existing entry occupies the location reserved for repository metadata in the home directory and cannot be recognized as a Home repository  
+**When** the Owner requests Initialization  
+**Then** the CLI reports the metadata conflict, exits with failure, and leaves the entry and its contents intact.
+
 ### AC-03 (US-03) — error
 
 **Given** the home directory cannot be determined, or Initialization fails while preparing it  
 **When** the Owner requests Initialization  
 **Then** the CLI identifies the failed operation, includes the affected location when known and the available cause, and exits with failure.
+
+### AC-03b (US-03) — error
+
+**Given** an Initialization attempt created repository metadata before failing  
+**When** the CLI handles that failure  
+**Then** it removes only the metadata created by the failed attempt and preserves existing files and any repository created by another attempt. If cleanup fails, the CLI reports the location of the remaining metadata along with the original failure.
 
 ### AC-04 (US-03) — authorization
 
@@ -98,7 +112,13 @@ This feature uses size S and the quick route. It introduces one CLI operation an
 
 **Given** the Owner invokes the CLI from a different directory, including from inside another repository  
 **When** the Owner requests Initialization  
-**Then** the CLI targets only the home directory and leaves that other repository untouched.
+**Then** the CLI targets only the resolved home directory and leaves that other repository untouched. If Git environment settings name another worktree or metadata location, the CLI still targets only the resolved home directory.
+
+### AC-05b (US-04) — cross-context
+
+**Given** an ancestor of the home directory contains a Git repository and the home directory itself meets the conditions for Initialization  
+**When** the Owner requests Initialization  
+**Then** the CLI creates a Home repository and leaves the ancestor repository’s metadata untouched.
 
 ### AC-06 (US-05) — domain invariant
 
@@ -110,8 +130,8 @@ This feature uses size S and the quick route. It introduces one CLI operation an
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Platform | All Initialization scenarios pass on macOS | Release-gate CLI integration tests using temporary home directories |
-| Network independence | Identical outcomes with network access disabled | Run the same CLI scenarios with and without network access |
+| Platform | 100% of Initialization scenarios pass on macOS | Release-gate CLI integration tests using temporary home directories |
+| Network independence | Zero differences in outcome with network access disabled | Run the same CLI scenarios with and without network access |
 | Data integrity | Zero modifications to pre-existing home files or repository contents in covered scenarios | Compare fixtures before and after each invocation |
 
 ## 6.1 Security / privacy
