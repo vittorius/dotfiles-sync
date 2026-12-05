@@ -1,0 +1,179 @@
+{
+  "slug": "settings-git-repo",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Resolve and validate the account home",
+      "layer": "app",
+      "deps": [],
+      "acs": [
+        "AC-03",
+        "AC-05"
+      ],
+      "dod": "Home resolver unit tests pass for an explicit absolute path, invalid explicit values, and unset HOME with an injected account lookup.",
+      "files_hint": [
+        "src/lib.rs",
+        "src/initialization/home.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/resolve-home.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Isolate system Git invocation",
+      "layer": "app",
+      "deps": [],
+      "acs": [
+        "AC-03",
+        "AC-05"
+      ],
+      "dod": "Git adapter tests verify the explicit working directory, isolated Git state, missing-Git guidance, and distinct launch or command failures.",
+      "files_hint": [
+        "src/lib.rs",
+        "src/initialization/git.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/isolate-system-git.md",
+      "status": "done"
+    },
+    {
+      "id": "T3",
+      "title": "Implement exclusive metadata publication",
+      "layer": "app",
+      "deps": [],
+      "acs": [
+        "AC-02b",
+        "AC-02c",
+        "AC-03"
+      ],
+      "dod": "Filesystem tests verify one winner for overlapping exclusive renames and preservation of occupied directories and dangling symlinks.",
+      "files_hint": [
+        "src/initialization/publish.rs",
+        "Cargo.toml",
+        "Cargo.lock",
+        "tests/initialization_publish.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/publish-metadata.md",
+      "status": "done"
+    },
+    {
+      "id": "T4",
+      "title": "Classify repositories at the home root",
+      "layer": "app",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-02c",
+        "AC-03",
+        "AC-05b"
+      ],
+      "dod": "Probe tests distinguish regular, empty, linked, and bare home repositories from ancestors, occupied invalid entries, and operational errors.",
+      "files_hint": [
+        "src/lib.rs",
+        "src/initialization/probe.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/classify-home-repository.md",
+      "status": "done"
+    },
+    {
+      "id": "T5",
+      "title": "Prepare and clean up owned staging",
+      "layer": "app",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-03b",
+        "AC-04",
+        "AC-06"
+      ],
+      "dod": "Staging tests verify empty non-bare metadata, owned cleanup, permission failures, and a cleanup failure that retains the original cause and remaining path.",
+      "files_hint": [
+        "src/lib.rs",
+        "src/initialization/staging.rs",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/prepare-owned-staging.md",
+      "status": "done"
+    },
+    {
+      "id": "T6",
+      "title": "Compose the initialization workflow",
+      "layer": "app",
+      "deps": [
+        "T1",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02b",
+        "AC-02c",
+        "AC-03",
+        "AC-03b",
+        "AC-04",
+        "AC-05",
+        "AC-05b",
+        "AC-06"
+      ],
+      "dod": "Workflow tests verify success at publication, late-destination reclassification, owned cleanup on failure, and success with a warning after publication.",
+      "files_hint": [
+        "src/lib.rs",
+        "src/initialization.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/wire-initialization.md",
+      "status": "done"
+    },
+    {
+      "id": "T7",
+      "title": "Expose the init subcommand",
+      "layer": "ports",
+      "deps": [
+        "T6"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-03",
+        "AC-03b",
+        "AC-04"
+      ],
+      "dod": "CLI smoke tests verify init argument parsing, success location on stdout, and operation diagnostics on stderr with a failing exit status.",
+      "files_hint": [
+        "src/main.rs",
+        "tests/cli.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/expose-init-command.md",
+      "status": "done"
+    },
+    {
+      "id": "T8",
+      "title": "Verify macOS CLI acceptance scenarios",
+      "layer": "tests",
+      "deps": [
+        "T7"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-02b",
+        "AC-02c",
+        "AC-03",
+        "AC-03b",
+        "AC-04",
+        "AC-05",
+        "AC-05b",
+        "AC-06"
+      ],
+      "dod": "macOS CLI integration tests pass with isolated homes and verify diagnostics, repository and file preservation, overlapping attempts, and equivalent outcomes without network access.",
+      "files_hint": [
+        "tests/cli.rs"
+      ],
+      "file": "docs/features/settings-git-repo/tasks/verify-cli-scenarios.md",
+      "status": "done"
+    }
+  ]
+}

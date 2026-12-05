@@ -16,7 +16,7 @@ A macOS CLI backs up selected dotfiles to a private GitHub repository and restor
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
 | 1 | Project scaffold with a runnable CLI, embedded SQLite migration tooling, smoke test, and macOS CI | [Architecture map · Conventions](architecture-map.md#conventions) | S | idea |
-| 2 | Test home-directory Git initialization before managing sync selections and report failure, including when a repository already exists | [Idea brief · Roadmap decisions](idea-brief.md#roadmap-decisions) · [Feature specification](features/settings-git-repo/spec.md) | S | spec'd |
+| 2 | Test home-directory Git initialization before managing sync selections and report failure, including when a repository already exists | [Idea brief · Roadmap decisions](idea-brief.md#roadmap-decisions) · [Feature specification](features/settings-git-repo/spec.md) | S | shipped |
 | 3 | Safe routine backup. Ask for a `{github_user}/{github_repo}` slug and probe `ssh://github.com/{github_user}/{github_repo}`. On success, add the remote to the home-directory Git repository and the program config file. Back up saved selections with scan-failure stops, likely-secret prompts, removal warnings, and an option to switch repositories after an unexpected remote update. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) and [Roadmap decisions](idea-brief.md#roadmap-decisions) | M | idea |
 | 4 | Interactive exclusions. Browse selected directories recursively in an arrow-key file tree and save exclusions. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) | M | idea |
 | 5 | Restore the latest backup and prompt before replacing differing local files. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) | S | idea |
@@ -75,3 +75,4 @@ flowchart LR
 
 | Step | Shipped | Link |
 |---|---|---|
+| 2 · Home-directory Git initialization | 2026-12-05 | [Changelog](features/settings-git-repo/CHANGELOG.md) · [PR #1](https://github.com/vittorius/dotfiles-sync/pull/1) |
