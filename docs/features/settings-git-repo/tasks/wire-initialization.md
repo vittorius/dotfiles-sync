@@ -9,8 +9,8 @@ files_hint: ["src/lib.rs", "src/initialization.rs"]
 owner: "Tech Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Compose the initialization workflow
@@ -164,9 +164,9 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Wire the private modules behind the library entry point and expose a typed outcome that can carry a post-publication warning.
-- [ ] Probe before staging, publish only staged .git, and reclassify a destination that appeared before publication.
-- [ ] On pre-publication failure, clean only owned staging and preserve the original diagnostic.
+- [x] Wire the private modules behind the library entry point and expose a typed outcome that can carry a post-publication warning.
+- [x] Probe before staging, publish only staged .git, and reclassify a destination that appeared before publication.
+- [x] On pre-publication failure, clean only owned staging and preserve the original diagnostic.
 
 Files · `src/lib.rs`, `src/initialization.rs`.
 
@@ -181,6 +181,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Workflow tests verify success at publication, late-destination reclassification, owned cleanup on failure, and success with a warning after publication.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Workflow tests verify success at publication, late-destination reclassification, owned cleanup on failure, and success with a warning after publication.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.

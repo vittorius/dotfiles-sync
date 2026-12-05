@@ -126,7 +126,7 @@
         "src/initialization.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/wire-initialization.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
