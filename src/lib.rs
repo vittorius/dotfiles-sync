@@ -9,3 +9,7 @@ mod home;
 #[cfg(test)]
 #[path = "initialization/git.rs"]
 mod git;
+
+#[cfg(test)]
+#[path = "initialization/probe.rs"]
+mod probe;

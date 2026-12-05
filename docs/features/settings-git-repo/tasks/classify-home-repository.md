@@ -9,8 +9,8 @@ files_hint: ["src/lib.rs", "src/initialization/probe.rs"]
 owner: "Tech Lead"
 estimate: "5h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Classify repositories at the home root
@@ -102,10 +102,10 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Inspect home-local .git occupancy without following symlinks.
-- [ ] Use the isolated adapter and compare resolved filesystem identities for regular, linked, and bare roots.
-- [ ] Keep occupancy separate from repository recognition and preserve operational probe errors.
-- [ ] Use the Git adapter in the probe tests. Register the probe through a test-only declaration in `src/lib.rs` until T6.
+- [x] Inspect home-local .git occupancy without following symlinks.
+- [x] Use the isolated adapter and compare resolved filesystem identities for regular, linked, and bare roots.
+- [x] Keep occupancy separate from repository recognition and preserve operational probe errors.
+- [x] Use the Git adapter in the probe tests. Register the probe through a test-only declaration in `src/lib.rs` until T6.
 
 Files · `src/lib.rs`, `src/initialization/probe.rs`.
 
@@ -121,6 +121,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Probe tests distinguish regular, empty, linked, and bare home repositories from ancestors, occupied invalid entries, and operational errors.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Probe tests distinguish regular, empty, linked, and bare home repositories from ancestors, occupied invalid entries, and operational errors.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
