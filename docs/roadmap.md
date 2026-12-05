@@ -17,6 +17,7 @@ A macOS CLI backs up selected dotfiles to a private GitHub repository and restor
 |---|---|---|:---:|---|
 | 1 | Project scaffold with a runnable CLI, embedded SQLite migration tooling, smoke test, and macOS CI | [Architecture map · Conventions](architecture-map.md#conventions) | S | idea |
 | 2 | Test home-directory Git initialization before managing sync selections and report failure, including when a repository already exists | [Idea brief · Roadmap decisions](idea-brief.md#roadmap-decisions) · [Feature specification](features/settings-git-repo/spec.md) | S | shipped |
+| 7 | Show the existing usage message when the CLI runs without arguments. | [Architecture map · Conventions](architecture-map.md#conventions) · [CLI entry point](../src/main.rs) · [Feature specification](features/cli-usage-no-args/spec.md) | XS | shipped |
 | 3 | Safe routine backup. Ask for a `{github_user}/{github_repo}` slug and probe `ssh://github.com/{github_user}/{github_repo}`. On success, add the remote to the home-directory Git repository and the program config file. Back up saved selections with scan-failure stops, likely-secret prompts, removal warnings, and an option to switch repositories after an unexpected remote update. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) and [Roadmap decisions](idea-brief.md#roadmap-decisions) | M | idea |
 | 4 | Interactive exclusions. Browse selected directories recursively in an arrow-key file tree and save exclusions. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) | M | idea |
 | 5 | Restore the latest backup and prompt before replacing differing local files. | [Idea brief · Recommendation](idea-brief.md#7-recommendation) | S | idea |
@@ -54,7 +55,9 @@ flowchart LR
   s4["4 · Interactive exclusions"]
   s5["5 · Restore the latest backup"]
   s6["6 · Recover deleted entries"]
+  s7["7 · Usage with no arguments"]
   s1 -->|Provides the runnable CLI and test harness| s2
+  s1 -->|Provides the CLI entry point and existing help output| s7
   s2 -->|Provides the home repository for remote setup and backup| s3
   s3 -->|Provides saved selections and exclusion behavior| s4
   s3 -->|Defines the backup snapshot that restore reads| s5
@@ -65,14 +68,16 @@ flowchart LR
 
 | Wave | Steps | Zone per step (why parallel-safe) | Unlocks |
 |:---:|---|---|---|
-| 1 | 1 | `src/` (new), `tests/` (new), and `.github/workflows/` (new) | 2 |
+| 1 | 1 | `src/` (new), `tests/` (new), and `.github/workflows/` (new) | 2, 7 |
 | 2 | 2 | `src/home_git/` (new) | 3 |
-| 3 | 3 | `src/backup/` (new), `src/selection/` (new), and `src/home_git/` (new) | 4, 5 |
-| 4 | 4 ∥ 5 | 4 uses `src/selection_ui/` (new) and 5 uses `src/restore/` (new). Assign shared CLI wiring to one lane during integration. | 6 |
-| 5 | 6 | `src/restore/` (new) | Full workflow |
+| 3 | 7 | `src/main.rs` and `tests/cli.rs` | |
+| 4 | 3 | `src/backup/` (new), `src/selection/` (new), and `src/home_git/` (new) | 4, 5 |
+| 5 | 4 ∥ 5 | 4 uses `src/selection_ui/` (new) and 5 uses `src/restore/` (new). Assign shared CLI wiring to one lane during integration. | 6 |
+| 6 | 6 | `src/restore/` (new) | Full workflow |
 
 ## Shipped
 
 | Step | Shipped | Link |
 |---|---|---|
 | 2 · Home-directory Git initialization | 2026-12-05 | [Changelog](features/settings-git-repo/CHANGELOG.md) · [PR #1](https://github.com/vittorius/dotfiles-sync/pull/1) |
+| 7 · Usage with no arguments | 2026-12-05 | [Changelog](features/cli-usage-no-args/CHANGELOG.md) · [PR #2](https://github.com/vittorius/dotfiles-sync/pull/2) |

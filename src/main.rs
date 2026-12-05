@@ -1,4 +1,6 @@
 use std::{
+    env,
+    ffi::OsString,
     io::{self, Write},
     process::ExitCode,
 };
@@ -20,7 +22,9 @@ enum Command {
 }
 
 fn main() -> ExitCode {
-    match Cli::parse().command {
+    let args = env::args_os();
+    let default_help = (args.len() == 1).then(|| OsString::from("--help"));
+    match Cli::parse_from(args.chain(default_help)).command {
         Some(Command::Init) => match initialization::initialize() {
             Ok(result) => {
                 let _ = writeln!(
