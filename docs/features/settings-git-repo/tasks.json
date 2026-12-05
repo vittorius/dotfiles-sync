@@ -53,7 +53,7 @@
         "tests/initialization_publish.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/publish-metadata.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",

@@ -9,8 +9,8 @@ files_hint: ["src/initialization/publish.rs", "Cargo.toml", "Cargo.lock", "tests
 owner: "Tech Lead"
 estimate: "3h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Implement exclusive metadata publication
@@ -84,9 +84,9 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Implement the macOS exclusive rename and preserve OS error details.
-- [ ] Exercise simultaneous publication and occupied destinations with temporary paths.
-- [ ] Exercise the private publication helper through a path module in `tests/initialization_publish.rs` until T6 wires it into the library.
+- [x] Implement the macOS exclusive rename and preserve OS error details.
+- [x] Exercise simultaneous publication and occupied destinations with temporary paths.
+- [x] Exercise the private publication helper through a path module in `tests/initialization_publish.rs` until T6 wires it into the library.
 
 Files · `src/initialization/publish.rs`, `Cargo.toml`, `Cargo.lock`, `tests/initialization_publish.rs`.
 
@@ -101,6 +101,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Filesystem tests verify one winner for overlapping exclusive renames and preservation of occupied directories and dangling symlinks.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Filesystem tests verify one winner for overlapping exclusive renames and preservation of occupied directories and dangling symlinks.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
