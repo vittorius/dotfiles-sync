@@ -54,7 +54,7 @@ fn probe(search: &OsStr, home: &Path, directory: &str, flag: &str) -> io::Result
     let diagnostic = String::from_utf8_lossy(&output.stderr);
     let cause = diagnostic.trim_end();
     let absent = match directory {
-        "--git-dir=." => cause == "fatal: not a git repository: '.'",
+        "--git-dir=." => cause.lines().last() == Some("fatal: not a git repository: '.'"),
         _ => cause.lines().any(|line| {
             matches!(
                 line,

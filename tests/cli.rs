@@ -263,6 +263,24 @@ mod acceptance {
     }
 
     #[test]
+    fn git_warning_does_not_mask_the_absent_repository_diagnostic() {
+        let fixture = tempfile::tempdir().unwrap();
+        let home = fixture.path().join("home");
+        fs::create_dir(&home).unwrap();
+        let bin = fixture.path().join("bin");
+        install_git_fixture(&bin, ":");
+        let wrapper = bin.join("git");
+        let script = fs::read_to_string(&wrapper).unwrap().replace(
+            "exec \"$bin/system-git\"",
+            "printf 'git: warning: fixture warning\\n' >&2\nexec \"$bin/system-git\"",
+        );
+        fs::write(&wrapper, script).unwrap();
+        let output = init(&home).env("PATH", &bin).output().unwrap();
+        assert!(output.status.success(), "{output:?}");
+        assert!(home.join(".git/HEAD").is_file());
+    }
+
+    #[test]
     fn skips_a_dangling_git_symlink_in_path() {
         let fixture = tempfile::tempdir().unwrap();
         let home = fixture.path().join("home");
