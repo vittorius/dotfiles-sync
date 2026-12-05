@@ -96,6 +96,7 @@ The feature ships in the existing macOS CLI binary and uses the current Cargo an
 | ADR | Status | Decision |
 |---|---|---|
 | [0001](adr/0001-reuse-explicit-help-parser-path.md) | Accepted | Reuse the explicit help parser path for empty arguments. |
+| [0002](adr/0002-retain-current-filesystem-regression-coverage.md) | Accepted | Retain current filesystem regression coverage. |
 
 ## 10. Quality requirements
 
