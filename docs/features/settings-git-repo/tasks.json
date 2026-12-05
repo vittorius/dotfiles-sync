@@ -97,7 +97,7 @@
         "Cargo.lock"
       ],
       "file": "docs/features/settings-git-repo/tasks/prepare-owned-staging.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",

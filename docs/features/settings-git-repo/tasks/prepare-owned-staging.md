@@ -9,8 +9,8 @@ files_hint: ["src/lib.rs", "src/initialization/staging.rs", "Cargo.toml", "Cargo
 owner: "Tech Lead"
 estimate: "5h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Prepare and clean up owned staging
@@ -110,10 +110,10 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Create a uniquely named private staging directory inside home and initialize and validate Git metadata with an empty template.
-- [ ] Make cleanup explicit and scope it to the directory owned by the attempt.
-- [ ] Test staging and cleanup faults with controlled fixtures.
-- [ ] Use the adapter in module-local staging tests and register the staging module for tests in `src/lib.rs` until T6.
+- [x] Create a uniquely named private staging directory inside home and initialize and validate Git metadata with an empty template.
+- [x] Make cleanup explicit and scope it to the directory owned by the attempt.
+- [x] Test staging and cleanup faults with controlled fixtures.
+- [x] Use the adapter in module-local staging tests and register the staging module for tests in `src/lib.rs` until T6.
 
 Files · `src/lib.rs`, `src/initialization/staging.rs`, `Cargo.toml`, `Cargo.lock`.
 
@@ -129,6 +129,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Staging tests verify empty non-bare metadata, owned cleanup, permission failures, and a cleanup failure that retains the original cause and remaining path.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Staging tests verify empty non-bare metadata, owned cleanup, permission failures, and a cleanup failure that retains the original cause and remaining path.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.

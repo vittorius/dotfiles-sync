@@ -13,3 +13,7 @@ mod git;
 #[cfg(test)]
 #[path = "initialization/probe.rs"]
 mod probe;
+
+#[cfg(test)]
+#[path = "initialization/staging.rs"]
+mod staging;
