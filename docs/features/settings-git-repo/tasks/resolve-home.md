@@ -9,8 +9,8 @@ files_hint: ["src/lib.rs", "src/initialization/home.rs"]
 owner: "Tech Lead"
 estimate: "3h"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Resolve and validate the account home
@@ -82,9 +82,9 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Implement home resolution with OS-native paths and preserve validation and account lookup causes in the module error.
-- [ ] Use an injected lookup in unit tests to avoid depending on the real account.
-- [ ] Register the home test module through a test-only declaration in `src/lib.rs` until T6 wires it into production.
+- [x] Implement home resolution with OS-native paths and preserve validation and account lookup causes in the module error.
+- [x] Use an injected lookup in unit tests to avoid depending on the real account.
+- [x] Register the home test module through a test-only declaration in `src/lib.rs` until T6 wires it into production.
 
 Files · `src/lib.rs`, `src/initialization/home.rs`.
 
@@ -99,6 +99,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] Home resolver unit tests pass for an explicit absolute path, invalid explicit values, and unset HOME with an injected account lookup.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] Home resolver unit tests pass for an explicit absolute path, invalid explicit values, and unset HOME with an injected account lookup.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.

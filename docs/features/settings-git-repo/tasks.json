@@ -16,7 +16,7 @@
         "src/initialization/home.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/resolve-home.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",
