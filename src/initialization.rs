@@ -55,13 +55,18 @@ fn initialize_home(
     });
 
     if let Err(original) = prepared {
-        let error = if fs::symlink_metadata(&destination).is_ok() {
+        let late_destination = if fs::symlink_metadata(&destination).is_ok() {
             probe::classify(search, &home)
                 .ok()
                 .and_then(|state| repository_error(state, &home))
-                .unwrap_or(original)
         } else {
-            original
+            None
+        };
+        let error = match late_destination {
+            Some(destination) => {
+                io::Error::new(original.kind(), format!("{original}; {destination}"))
+            }
+            None => original,
         };
         return Err(cleanup_after_failure(staging, error));
     }

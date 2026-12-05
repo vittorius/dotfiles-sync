@@ -14,7 +14,7 @@ pub(super) fn run(search: &OsStr, cwd: &Path, args: &[&OsStr]) -> io::Result<Out
         } else {
             env::current_dir()?.join(directory).join("git")
         };
-        match fs::symlink_metadata(&candidate) {
+        match fs::metadata(&candidate) {
             Err(error)
                 if matches!(
                     error.kind(),
@@ -40,12 +40,8 @@ pub(super) fn run(search: &OsStr, cwd: &Path, args: &[&OsStr]) -> io::Result<Out
             .output()
         {
             Ok(output) => return Ok(output),
-            Err(error) if error.kind() == io::ErrorKind::PermissionDenied => {
-                launch_error.get_or_insert((candidate, error));
-            }
             Err(error) => {
-                launch_error = Some((candidate, error));
-                break;
+                launch_error.get_or_insert((candidate, error));
             }
         }
     }

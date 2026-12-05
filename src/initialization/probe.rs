@@ -55,13 +55,21 @@ fn probe(search: &OsStr, home: &Path, directory: &str, flag: &str) -> io::Result
     let cause = diagnostic.trim_end();
     let absent = match directory {
         "--git-dir=." => cause == "fatal: not a git repository: '.'",
-        _ => {
-            cause == "fatal: not a git repository: '.git'"
-                || cause == "fatal: invalid gitfile format: .git"
-                || cause.starts_with("fatal: bad config line ")
-                || cause == "fatal: this operation must be run in a work tree"
-                || cause.starts_with("fatal: not a git repository: ")
-        }
+        _ => cause.lines().any(|line| {
+            matches!(
+                line,
+                "fatal: invalid gitfile format: .git"
+                    | "fatal: no path in gitfile: .git"
+                    | "fatal: gitfile does not point to a valid repository: .git"
+                    | "fatal: too large to be a .git file: '.git'"
+                    | "fatal: this operation must be run in a work tree"
+            ) || line.starts_with("fatal: not a git repository: ")
+                || line.starts_with("fatal: bad config line ")
+                || line.starts_with("fatal: bad boolean config value ")
+                || line.starts_with("fatal: bad numeric config value ")
+                || line.starts_with("fatal: Expected git repo version ")
+                || line.starts_with("fatal: unknown repository extension")
+        }),
     };
     if absent && output.status.code() == Some(128) {
         return Ok(None);

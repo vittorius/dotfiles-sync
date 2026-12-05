@@ -1,4 +1,7 @@
-use std::process::ExitCode;
+use std::{
+    io::{self, Write},
+    process::ExitCode,
+};
 
 use clap::{Parser, Subcommand};
 use dotfiles_sync::initialization;
@@ -20,14 +23,18 @@ fn main() -> ExitCode {
     match Cli::parse().command {
         Some(Command::Init) => match initialization::initialize() {
             Ok(result) => {
-                println!("Initialized Home repository at {}", result.home.display());
+                let _ = writeln!(
+                    io::stdout().lock(),
+                    "Initialized Home repository at {}",
+                    result.home.display()
+                );
                 if let Some(warning) = result.warning {
-                    eprintln!("Warning: {warning}");
+                    let _ = writeln!(io::stderr().lock(), "Warning: {warning}");
                 }
                 ExitCode::SUCCESS
             }
             Err(error) => {
-                eprintln!("Initialization failed: {error}");
+                let _ = writeln!(io::stderr().lock(), "Initialization failed: {error}");
                 ExitCode::FAILURE
             }
         },

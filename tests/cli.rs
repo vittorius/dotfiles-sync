@@ -236,6 +236,61 @@ mod acceptance {
     }
 
     #[test]
+    fn reports_unusable_gitfiles_and_repository_config_as_conflicts() {
+        let home = tempfile::tempdir().unwrap();
+        let metadata = home.path().join(".git");
+        for contents in [
+            b"gitdir: ".to_vec(),
+            b"gitdir: missing\n".to_vec(),
+            vec![b'x'; 1024 * 1024 + 1],
+        ] {
+            fs::write(&metadata, &contents).unwrap();
+            failed(init(home.path()).output().unwrap(), "metadata conflict");
+            assert_eq!(fs::read(&metadata).unwrap(), contents);
+        }
+        fs::remove_file(&metadata).unwrap();
+        git_ok(home.path(), &["init", "--template="]);
+        for config in [
+            "[core]\n bare = potato\n",
+            "[core]\n repositoryformatversion = 999\n",
+            "[core]\n repositoryformatversion = 1\n[extensions]\n unknown = true\n",
+        ] {
+            fs::write(metadata.join("config"), config).unwrap();
+            let before = files(home.path());
+            failed(init(home.path()).output().unwrap(), "metadata conflict");
+            assert_eq!(files(home.path()), before);
+        }
+    }
+
+    #[test]
+    fn skips_a_dangling_git_symlink_in_path() {
+        let fixture = tempfile::tempdir().unwrap();
+        let home = fixture.path().join("home");
+        let bin = fixture.path().join("bin");
+        fs::create_dir(&home).unwrap();
+        fs::create_dir(&bin).unwrap();
+        symlink("missing", bin.join("git")).unwrap();
+        let path = std::env::var_os("PATH").unwrap();
+        let search =
+            std::env::join_paths(std::iter::once(bin).chain(std::env::split_paths(&path))).unwrap();
+
+        let output = init(&home).env("PATH", search).output().unwrap();
+        assert!(output.status.success(), "{output:?}");
+        assert!(home.join(".git/HEAD").is_file());
+    }
+
+    #[test]
+    fn closed_stdout_keeps_success_after_publication() {
+        let home = tempfile::tempdir().unwrap();
+        let (reader, writer) = std::io::pipe().unwrap();
+        drop(reader);
+
+        let output = init(home.path()).stdout(writer).output().unwrap();
+        assert!(home.path().join(".git/HEAD").is_file());
+        assert!(output.status.success(), "{output:?}");
+    }
+
+    #[test]
     fn diagnoses_missing_git_and_home_permissions() {
         let fixture = tempfile::tempdir().unwrap();
         let home = fixture.path().join("home");
@@ -271,6 +326,48 @@ mod acceptance {
             "#!/bin/sh\nbin=${{0%/*}}\nif [ \"$1\" = init ]; then\n{on_init}\nfi\nexec \"$bin/system-git\" \"$@\"\n"
         )).unwrap();
         fs::set_permissions(git, fs::Permissions::from_mode(0o700)).unwrap();
+    }
+
+    #[test]
+    fn late_repository_keeps_original_preparation_and_cleanup_errors() {
+        if unsafe { libc::geteuid() } == 0 {
+            return;
+        }
+        let fixture = tempfile::tempdir().unwrap();
+        let home = fixture.path().join("home");
+        fs::create_dir(&home).unwrap();
+        let bin = fixture.path().join("bin");
+        install_git_fixture(
+            &bin,
+            r#"
+            "$bin/system-git" -C .. init --quiet --template= || exit
+            /bin/mkdir .git
+            /bin/chmod 500 .
+            printf 'fixture preparation failed\n' >&2
+            exit 23
+        "#,
+        );
+        let output = init(&home).env("PATH", &bin).output().unwrap();
+        let remaining = fs::read_dir(&home)
+            .unwrap()
+            .map(Result::unwrap)
+            .find(|entry| {
+                entry
+                    .file_name()
+                    .to_string_lossy()
+                    .starts_with(".dotfiles-sync-init-")
+            })
+            .unwrap()
+            .path();
+        fs::set_permissions(&remaining, fs::Permissions::from_mode(0o700)).unwrap();
+        assert!(home.join(".git/HEAD").is_file());
+        let diagnostic = failed(output, "fixture preparation failed");
+        assert!(diagnostic.contains("already exists"), "{diagnostic}");
+        assert!(diagnostic.contains("staging cleanup"), "{diagnostic}");
+        assert!(
+            diagnostic.contains(&*remaining.to_string_lossy()),
+            "{diagnostic}"
+        );
     }
 
     #[test]
