@@ -43,7 +43,7 @@ Running dotfiles-sync without arguments currently exits successfully with no out
 
 **Given** the Owner supplies an unrecognized argument\
 **When** the CLI handles the invocation\
-**Then** it reports the invalid argument and exits with failure.
+**Then** the invocation keeps its existing invalid-argument diagnostic, standard output, standard error, and failure exit status.
 
 ### AC-03 (US-01) — Authorization
 
@@ -53,9 +53,9 @@ Running dotfiles-sync without arguments currently exits successfully with no out
 
 ### AC-04 (US-01) — Domain invariant
 
-**Given** a home directory with existing files and no repository in their home directory\
+**Given** the Owner can run the CLI, regardless of whether their home contains an existing repository or backup configuration\
 **When** the Owner invokes the CLI without arguments\
-**Then** it displays usage, preserves those files, and creates no repository or configuration.
+**Then** it displays usage without accessing the home directory, its repository, or backup configuration, and makes no filesystem changes.
 
 ### AC-05 (US-01) — Cross-context
 
@@ -68,7 +68,7 @@ Running dotfiles-sync without arguments currently exits successfully with no out
 | Aspect | Target | Measurement |
 |---|---|---|
 | Help consistency | Zero differences in standard output for both help invocations in the same environment | Compare output from the built CLI |
-| Local operation | Zero network access required to display usage | Run both help invocations with networking denied |
+| Local operation | Both help invocations succeed with zero network access available | Deny networking and compare standard output and successful exit status for both invocations |
 
 ## 6.1 Security / privacy
 
