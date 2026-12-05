@@ -13,6 +13,54 @@ fn help_prints_usage_and_exits_successfully() {
 }
 
 #[test]
+fn no_arguments_match_explicit_help() {
+    let working_directory = tempfile::tempdir().unwrap();
+    let missing_home = working_directory.path().join("missing-home");
+    let mut command = Command::new(env!("CARGO_BIN_EXE_dotfiles-sync"));
+    command
+        .current_dir(working_directory.path())
+        .env("HOME", &missing_home);
+
+    let bare = command.output().unwrap();
+    let help = command.arg("--help").output().unwrap();
+
+    assert!(bare.status.success(), "{bare:?}");
+    assert!(help.status.success(), "{help:?}");
+    assert!(bare.stderr.is_empty(), "{bare:?}");
+    assert!(help.stderr.is_empty(), "{help:?}");
+    assert!(!help.stdout.is_empty());
+    assert_eq!(bare.stdout, help.stdout, "bare invocation must print help");
+    assert!(!missing_home.exists());
+}
+
+#[test]
+fn nonempty_invocations_keep_parser_behavior() {
+    let delimiter = Command::new(env!("CARGO_BIN_EXE_dotfiles-sync"))
+        .arg("--")
+        .output()
+        .unwrap();
+    assert_eq!(delimiter.status.code(), Some(0));
+    assert!(delimiter.stdout.is_empty());
+    assert!(delimiter.stderr.is_empty());
+
+    let unknown = Command::new(env!("CARGO_BIN_EXE_dotfiles-sync"))
+        .arg("--unknown-option")
+        .output()
+        .unwrap();
+    assert_eq!(unknown.status.code(), Some(2));
+    assert!(unknown.stdout.is_empty());
+    let diagnostic = String::from_utf8(unknown.stderr).unwrap();
+    assert!(
+        diagnostic.contains("unexpected argument '--unknown-option'"),
+        "{diagnostic}"
+    );
+    assert!(
+        diagnostic.contains("Usage: dotfiles-sync [COMMAND]"),
+        "{diagnostic}"
+    );
+}
+
+#[test]
 fn init_creates_repository_and_confirms_the_home_on_stdout() {
     let home = tempfile::tempdir().unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_dotfiles-sync"))
@@ -125,6 +173,35 @@ mod acceptance {
         let mut snapshot = BTreeMap::new();
         visit(path, path, &mut snapshot);
         snapshot
+    }
+
+    #[test]
+    fn no_arguments_preserve_local_state() {
+        let fixture = tempfile::tempdir().unwrap();
+        let home = fixture.path().join("home");
+        let working_directory = fixture.path().join("elsewhere");
+        fs::create_dir(&home).unwrap();
+        fs::create_dir(&working_directory).unwrap();
+        git_ok(&home, &["init", "--quiet"]);
+        fs::write(home.join("backup.toml"), "# backup configuration fixture\n").unwrap();
+        let before = files(fixture.path());
+
+        let permissions = fs::metadata(&home).unwrap().permissions();
+        fs::set_permissions(&home, fs::Permissions::from_mode(0o500)).unwrap();
+        let mut command = Command::new(env!("CARGO_BIN_EXE_dotfiles-sync"));
+        command.current_dir(&working_directory).env("HOME", &home);
+        let bare = command.output();
+        let help = command.arg("--help").output();
+        fs::set_permissions(&home, permissions).unwrap();
+
+        let bare = bare.unwrap();
+        let help = help.unwrap();
+        assert!(bare.status.success(), "{bare:?}");
+        assert!(help.status.success(), "{help:?}");
+        assert!(bare.stderr.is_empty(), "{bare:?}");
+        assert_eq!(bare.stdout, help.stdout, "bare invocation must print help");
+        assert_eq!(files(fixture.path()), before);
+        assert_eq!(fs::read_dir(&working_directory).unwrap().count(), 0);
     }
 
     #[test]

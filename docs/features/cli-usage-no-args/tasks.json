@@ -19,7 +19,7 @@
         "tests/cli.rs"
       ],
       "file": "docs/features/cli-usage-no-args/tasks/route-empty-invocation-to-help.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

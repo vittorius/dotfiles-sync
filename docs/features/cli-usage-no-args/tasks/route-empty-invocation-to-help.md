@@ -5,12 +5,12 @@ layer: "ports"
 deps: []
 acs: ["AC-01", "AC-02", "AC-03", "AC-04", "AC-05"]
 files_hint: ["src/main.rs", "tests/cli.rs"]
-status: "todo"
+status: "done"
 blocks: []
 owner: "Tech Lead"
 estimate: "2h"
 context_budget: "M"
-step: ""
+step: "COMMIT"
 ---
 
 # T1 — Route an empty invocation through explicit help
@@ -121,11 +121,11 @@ No DB changes.
 
 ## Checklist
 
-- [ ] In `tests/cli.rs`, write `no_arguments_match_explicit_help` to compare stdout byte for byte, assert success and empty stderr, and include a temporary working directory outside a nonexistent configured home. Confirm the parity assertion fails against the silent baseline.
-- [ ] In `tests/cli.rs`, add `no_arguments_preserve_local_state` using temporary home, repository, backup configuration, and working-directory fixtures. Compare filesystem snapshots and cover an unwritable home under ordinary account permissions.
-- [ ] In `tests/cli.rs`, add `nonempty_invocations_keep_parser_behavior` for an unknown option and literal `--`, comparing status, stdout, and stderr with the established baseline.
-- [ ] In `src/main.rs`, detect a genuinely empty OS-native argument list and route it to the parser’s existing explicit-help path. Preserve the executable name and pass nonempty arguments through unchanged.
-- [ ] Inspect `src/main.rs` to confirm help exits before application dispatch. Run both forms of help with networking denied and compare outputs and exit status.
+- [x] In `tests/cli.rs`, write `no_arguments_match_explicit_help` to compare stdout byte for byte, assert success and empty stderr, and include a temporary working directory outside a nonexistent configured home. Confirm the parity assertion fails against the silent baseline.
+- [x] In `tests/cli.rs`, add `no_arguments_preserve_local_state` using temporary home, repository, backup configuration, and working-directory fixtures. Compare filesystem snapshots and cover an unwritable home under ordinary account permissions.
+- [x] In `tests/cli.rs`, add `nonempty_invocations_keep_parser_behavior` for an unknown option and literal `--`, comparing status, stdout, and stderr with the established baseline.
+- [x] In `src/main.rs`, detect a genuinely empty OS-native argument list and route it to the parser’s existing explicit-help path. Preserve the executable name and pass nonempty arguments through unchanged.
+- [x] Inspect `src/main.rs` to confirm help exits before application dispatch. Run both forms of help with networking denied and compare outputs and exit status.
 
 ## Edge cases
 
@@ -138,6 +138,6 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] The CLI integration tests no_arguments_match_explicit_help, no_arguments_preserve_local_state, and nonempty_invocations_keep_parser_behavior pass, and the offline help comparison succeeds.
-- [ ] The hard rule holds by fixture comparison and dispatch inspection.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] The CLI integration tests no_arguments_match_explicit_help, no_arguments_preserve_local_state, and nonempty_invocations_keep_parser_behavior pass, and the offline help comparison succeeds.
+- [x] The hard rule holds by fixture comparison and dispatch inspection.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
