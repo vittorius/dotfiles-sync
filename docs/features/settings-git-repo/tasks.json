@@ -147,7 +147,7 @@
         "tests/cli.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/expose-init-command.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T8",

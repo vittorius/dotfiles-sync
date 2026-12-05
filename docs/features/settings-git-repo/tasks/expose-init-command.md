@@ -9,8 +9,8 @@ files_hint: ["src/main.rs", "tests/cli.rs"]
 owner: "Tech Lead"
 estimate: "3h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Expose the init subcommand
@@ -107,8 +107,8 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Add the zero-argument init subcommand using the existing Clap entry point.
-- [ ] Map the library result to stdout, stderr, and exit status, including secondary cleanup diagnostics and post-publication warnings.
+- [x] Add the zero-argument init subcommand using the existing Clap entry point.
+- [x] Map the library result to stdout, stderr, and exit status, including secondary cleanup diagnostics and post-publication warnings.
 
 Files · `src/main.rs`, `tests/cli.rs`.
 
@@ -123,6 +123,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] CLI smoke tests verify init argument parsing, success location on stdout, and operation diagnostics on stderr with a failing exit status.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] CLI smoke tests verify init argument parsing, success location on stdout, and operation diagnostics on stderr with a failing exit status.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
