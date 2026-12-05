@@ -80,4 +80,4 @@ flowchart LR
 | Step | Shipped | Link |
 |---|---|---|
 | 2 · Home-directory Git initialization | 2026-12-05 | [Changelog](features/settings-git-repo/CHANGELOG.md) · [PR #1](https://github.com/vittorius/dotfiles-sync/pull/1) |
-| 7 · Usage with no arguments | 2026-12-05 | [Changelog](features/cli-usage-no-args/CHANGELOG.md) |
+| 7 · Usage with no arguments | 2026-12-05 | [Changelog](features/cli-usage-no-args/CHANGELOG.md) · [PR #2](https://github.com/vittorius/dotfiles-sync/pull/2) |
