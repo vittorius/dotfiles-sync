@@ -173,7 +173,7 @@
         "tests/cli.rs"
       ],
       "file": "docs/features/settings-git-repo/tasks/verify-cli-scenarios.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

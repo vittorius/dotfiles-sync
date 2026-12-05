@@ -9,8 +9,8 @@ files_hint: ["tests/cli.rs"]
 owner: "Tech Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — Verify macOS CLI acceptance scenarios
@@ -177,9 +177,9 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Complete the real-binary fixture matrix with temporary homes, process-local environment, and snapshots of protected files and repositories.
-- [ ] Use controlled process synchronization to test overlapping attempts that publish once or all fail, without relying on sleeps.
-- [ ] Exercise degraded Git and filesystem conditions, and repeat release fixtures with network access disabled.
+- [x] Complete the real-binary fixture matrix with temporary homes, process-local environment, and snapshots of protected files and repositories.
+- [x] Use controlled process synchronization to test overlapping attempts that publish once or all fail, without relying on sleeps.
+- [x] Exercise degraded Git and filesystem conditions, and repeat release fixtures with network access disabled.
 
 Files · `tests/cli.rs`.
 
@@ -195,6 +195,6 @@ Derived from the marked acceptance criteria and runtime excerpts above.
 
 ## Definition of Done
 
-- [ ] macOS CLI integration tests pass with isolated homes and verify diagnostics, repository and file preservation, overlapping attempts, and equivalent outcomes without network access.
-- [ ] The inlined hard rules hold.
-- [ ] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.
+- [x] macOS CLI integration tests pass with isolated homes and verify diagnostics, repository and file preservation, overlapping attempts, and equivalent outcomes without network access.
+- [x] The inlined hard rules hold.
+- [x] `cargo fmt --check`, `cargo build`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass.

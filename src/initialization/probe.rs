@@ -58,6 +58,7 @@ fn probe(search: &OsStr, home: &Path, directory: &str, flag: &str) -> io::Result
         _ => {
             cause == "fatal: not a git repository: '.git'"
                 || cause == "fatal: invalid gitfile format: .git"
+                || cause.starts_with("fatal: bad config line ")
                 || cause == "fatal: this operation must be run in a work tree"
                 || cause.starts_with("fatal: not a git repository: ")
         }
