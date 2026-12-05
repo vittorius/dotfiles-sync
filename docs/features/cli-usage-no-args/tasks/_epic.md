@@ -1,6 +1,6 @@
 # Epic — cli-usage-no-args
 
-[Spec](../spec.md) · [Design](../sad.md) · [CLI contract](../contracts/cli.md) · [ADR 0001](../adr/0001-reuse-explicit-help-parser-path.md)
+[Spec](../spec.md) · [Design](../sad.md) · [CLI contract](../contracts/cli.md) · [ADR 0001](../adr/0001-reuse-explicit-help-parser-path.md) · [ADR 0002](../adr/0002-retain-current-filesystem-regression-coverage.md)
 
 ## Goal
 
